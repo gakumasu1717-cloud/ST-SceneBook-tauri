@@ -1,0 +1,608 @@
+/* SceneBook. Colours come from the active theme's text and background colours;
+   every control is drawn here so a theme's button rules cannot distort it. */
+#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel {
+    --ap2-fg: var(--SmartThemeBodyColor, #e7e7e7);
+    --ap2-surface: var(--ap2-surface-solid, var(--SmartThemeBlurTintColor, #1c1c1f));
+    --ap2-on: var(--ap2-on-solid, #141416);
+    --ap2-1: color-mix(in srgb, var(--ap2-fg) 6%, transparent);
+    --ap2-2: color-mix(in srgb, var(--ap2-fg) 11%, transparent);
+    --ap2-3: color-mix(in srgb, var(--ap2-fg) 22%, transparent);
+    --ap2-line: color-mix(in srgb, var(--ap2-fg) 14%, transparent);
+    --ap2-muted: color-mix(in srgb, var(--ap2-fg) 66%, transparent);
+    --ap2-danger: #e0605c;
+    --ap2-ok: #4caf7a;
+    --ap2-warn: #d9a441;
+    --ap2-h: 38px;
+    --ap2-r: 10px;
+    font-size: var(--mainFontSize, 15px);
+    color: var(--ap2-fg);
+    text-align: start;
+    box-sizing: border-box;
+}
+:is(#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel) * { box-sizing: border-box; }
+:is(#ap2-settings, .ap2-dialog) [hidden] { display: none !important; }
+#ap2-settings > .inline-drawer-header { gap: 8px; }
+.ap2-drawer-title { display: inline-flex; align-items: baseline; gap: 8px; }
+.ap2-version { font-size: .65em; font-weight: normal; opacity: .55; }
+#ap2-status { margin-inline-start: auto; font-size: .75em; opacity: .7; }
+.ap2-settings { padding: 10px 0 4px; container-type: inline-size; }
+.ap2-muted { color: var(--ap2-muted); font-size: .84em; line-height: 1.55; }
+.ap2-lead { margin: 0 0 14px; font-size: .92em; line-height: 1.6; color: var(--ap2-muted); }
+.ap2-note { margin: 10px 0; padding: 10px 12px; border-radius: var(--ap2-r); background: var(--ap2-1); font-size: .86em; line-height: 1.55; }
+.ap2-note.ap2-warning { background: color-mix(in srgb, var(--ap2-warn) 14%, transparent); }
+.ap2-note:empty { display: none; }
+
+/* Buttons: soft fill, no outline. Primary is the text colour, inverted. */
+:where(#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel) .ap2-button {
+    all: unset; box-sizing: border-box; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px;
+    min-height: var(--ap2-h); max-width: 100%; padding: 0 14px; border-radius: var(--ap2-r);
+    background: var(--ap2-2); color: var(--ap2-fg); font: inherit; font-size: .88em; font-weight: 500; line-height: 1.2;
+    white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: background .12s;
+}
+.ap2-button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ap2-button > span:empty { display: none; }
+.ap2-button > i { flex: none; font-size: .95em; opacity: .8; }
+:where(#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel) .ap2-button:hover { background: var(--ap2-3); }
+:where(#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel) .ap2-button:active { background: color-mix(in srgb, var(--ap2-fg) 30%, transparent); }
+:where(#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel) .ap2-button.ap2-primary { background: var(--ap2-fg); color: var(--ap2-on); font-weight: 600; }
+:where(#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel) .ap2-button.ap2-primary:hover { background: color-mix(in srgb, var(--ap2-fg) 86%, transparent); }
+.ap2-button.ap2-primary > i { opacity: 1; }
+:where(#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel) .ap2-button.ap2-danger { color: var(--ap2-danger); }
+:where(#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel) .ap2-button:disabled { opacity: .45; cursor: default; pointer-events: none; }
+:is(.ap2-button, .ap2-segment, .ap2-chip-button, .ap2-frame-choice, .ap2-gallery-item, .ap2-image-open, .ap2-paragraph-choice, .ap2-position-person, .ap2-summary-row):focus-visible { outline: 2px solid color-mix(in srgb, var(--ap2-fg) 55%, transparent); outline-offset: 2px; }
+:where(#ap2-settings, .ap2-dialog, .ap2-figure) .ap2-button.ap2-icon-button { width: var(--ap2-h); padding: 0; }
+:where(#ap2-settings, .ap2-dialog) .ap2-button.ap2-close { background: none; font-size: 1.05em; }
+:where(#ap2-settings, .ap2-dialog) .ap2-button.ap2-close:hover { background: var(--ap2-2); }
+.ap2-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.ap2-actions [aria-pressed=true] { background: var(--ap2-fg); color: var(--ap2-on); }
+
+/* Segmented choices and tabs: a soft track with a raised current item. */
+.ap2-segmented, .ap2-editor-tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: calc(var(--ap2-r) + 2px); background: var(--ap2-2); }
+.ap2-segmented { display: inline-flex; min-width: 0; max-width: 100%; }
+:where(#ap2-settings, .ap2-dialog) :is(.ap2-segment, .ap2-editor-tabs .ap2-button) {
+    all: unset; box-sizing: border-box; flex: 1 1 auto; min-width: max-content; min-height: calc(var(--ap2-h) - 6px); padding: 0 12px; border-radius: calc(var(--ap2-r) - 2px);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--ap2-muted); font: inherit; font-size: .86em; font-weight: 500;
+    white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: background .12s, color .12s;
+}
+:where(#ap2-settings, .ap2-dialog) :is(.ap2-segment, .ap2-editor-tabs .ap2-button):hover { color: var(--ap2-fg); }
+:where(#ap2-settings, .ap2-dialog) :is(.ap2-segment[aria-checked=true], .ap2-editor-tabs .ap2-button[aria-pressed=true]) { color: var(--ap2-fg); font-weight: 600; background: var(--ap2-surface); box-shadow: 0 1px 2px #0000002e, 0 0 0 1px var(--ap2-line); }
+.ap2-segment:disabled { opacity: .35; cursor: default; }
+.ap2-segmented.ap2-format-choice { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; }
+.ap2-format-choice > .ap2-segment { grid-column: span 2; min-width: 0; }
+.ap2-format-choice > .ap2-segment:nth-child(-n+2) { grid-column: span 3; }
+.ap2-editor-tabs { margin: 10px 0 14px; }
+
+/* The main window: a menu beside the page it opens. Only the page scrolls. */
+.ap2-dialog.ap2-studio { width: min(1000px, 96vw); max-width: 96vw; height: min(860px, 92dvh); }
+.ap2-studio > .ap2-body { display: flex; flex: 1 1 auto; padding: 0; overflow: hidden; }
+.ap2-nav { flex: none; display: flex; flex-direction: column; gap: 2px; width: 172px; padding: 2px 8px 14px 12px; overflow-y: auto; }
+.ap2-nav .ap2-nav-item { width: 100%; justify-content: flex-start; gap: 11px; padding: 0 12px; background: none; color: var(--ap2-muted); font-size: .92em; }
+.ap2-nav .ap2-nav-item > i { width: 18px; text-align: center; }
+.ap2-nav .ap2-nav-item:hover { background: var(--ap2-1); color: var(--ap2-fg); }
+.ap2-nav .ap2-nav-item[aria-selected=true] { background: var(--ap2-2); color: var(--ap2-fg); font-weight: 600; }
+.ap2-pages { flex: 1 1 auto; min-width: 0; padding: 2px 18px 20px 10px; overflow-y: auto; overscroll-behavior: contain; }
+.ap2-header h2 > .ap2-version { margin-inline-start: 8px; }
+
+/* The drawer in the extension list. */
+.ap2-connection { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: .86em; }
+.ap2-connection-label { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; color: var(--ap2-muted); overflow-wrap: anywhere; }
+.ap2-connection-label::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ap2-3); }
+.ap2-connection[data-state=ready] .ap2-connection-label::before { background: var(--ap2-ok); }
+.ap2-connection[data-state=warning] .ap2-connection-label::before { background: var(--ap2-warn); }
+.ap2-connection .ap2-button { --ap2-h: 30px; }
+.ap2-workflow { margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--ap2-1); }
+.ap2-workflow > .ap2-muted { margin: 4px 0 0; }
+.ap2-workflow > .ap2-segmented { display: flex; margin-top: 10px; }
+.ap2-field.ap2-workflow-toggle { margin: 0; font-size: 1em; }
+.ap2-workflow-toggle > .ap2-field-label { font-weight: 650; }
+.ap2-workflow-status { margin: 10px 0 0; font-size: .82em; line-height: 1.5; color: var(--ap2-muted); overflow-wrap: anywhere; }
+.ap2-section > p:empty { display: none; }
+.ap2-section > .ap2-segmented { margin-top: 10px; }
+/* Quick actions sit side by side at normal size and wrap; never a stack of full-width bars. */
+.ap2-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.ap2-quick .ap2-button { flex: 1 1 auto; }
+/* In the drawer the menu is a compact grid of tabs, all visible at once. */
+.ap2-hostbar { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 10px; }
+.ap2-hostbar-tools { flex: none; display: grid; gap: 4px; }
+.ap2-hostbar-tools .ap2-button { --ap2-h: 34px; }
+.ap2-settings .ap2-nav { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.4em, 22%), 1fr)); gap: 4px; width: auto; padding: 0; overflow: visible; }
+.ap2-settings .ap2-nav .ap2-nav-item { --ap2-h: 34px; width: auto; justify-content: center; gap: 6px; padding: 0 4px; background: var(--ap2-1); font-size: .84em; }
+.ap2-settings .ap2-nav .ap2-nav-item[aria-selected=true] { background: var(--ap2-fg); color: var(--ap2-on); }
+.ap2-settings .ap2-nav .ap2-nav-item > i { display: none; }
+.ap2-settings .ap2-pages { padding: 0; overflow: visible; }
+@container (min-width: 620px) {
+    .ap2-settings .ap2-nav { grid-template-columns: repeat(auto-fit, minmax(5.4em, 1fr)); }
+    .ap2-hostbar-tools { grid-auto-flow: column; }
+}
+
+/* Pages: titled blocks of settings, and folded groups for the rest. */
+.ap2-page { min-width: 0; }
+.ap2-page > .ap2-button { margin: 4px 6px 4px 0; }
+.ap2-page > .ap2-actions:first-child { margin-top: 0; }
+.ap2-page-tail { margin-top: 14px; }
+.ap2-section { min-width: 0; margin: 0 0 12px; padding: 14px 16px 12px; border-radius: 14px; background: var(--ap2-1); }
+.ap2-section-head { margin-bottom: 8px; }
+.ap2-section-head h3, .ap2-edit-block > header h3 { margin: 0; font-size: 1em; font-weight: 650; line-height: 1.4; }
+.ap2-section-head p, .ap2-edit-block > header p { margin: 2px 0 0; }
+.ap2-section > .ap2-muted:last-child { margin-bottom: 2px; }
+.ap2-section > .ap2-button { margin-top: 6px; }
+.ap2-section .ap2-section > :first-child { margin-top: 0; }
+.ap2-group { min-width: 0; margin: 0 0 8px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--ap2-1); }
+:is(.ap2-group, .ap2-character, .ap2-guide-topic, .ap2-instructions) > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+:is(.ap2-group, .ap2-character, .ap2-guide-topic, .ap2-instructions) > summary::-webkit-details-marker { display: none; }
+:is(.ap2-group, .ap2-character, .ap2-guide-topic, .ap2-instructions) > summary::after { content: ''; flex: none; width: 7px; height: 7px; margin-inline-end: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: .5; transition: transform .15s; }
+:is(.ap2-group, .ap2-character, .ap2-guide-topic, .ap2-instructions)[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+.ap2-group > summary { min-height: 48px; font-size: .95em; font-weight: 600; }
+details.ap2-group[open] { padding-bottom: 12px; }
+.ap2-group-content { min-width: 0; }
+.ap2-group-content > .ap2-button { margin: 4px 0 8px; }
+.ap2-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 12px; }
+.ap2-grid.ap2-grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 6px; }
+
+/* Fields: a label beside a short control, or above a long one. */
+.ap2-field { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(140px,56%); align-items: center; gap: 4px 12px; margin: 10px 0; font-size: .92em; min-width: 0; }
+.ap2-field-label { line-height: 1.4; }
+.ap2-field > small { grid-column: 1 / -1; font-size: .88em; }
+.ap2-grid .ap2-field, .ap2-field.ap2-field-wide { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.ap2-grid .ap2-field > .ap2-field-label, .ap2-field.ap2-field-wide > .ap2-field-label { font-size: .92em; color: var(--ap2-muted); }
+/* The block's own title already names this field. */
+.ap2-field.ap2-field-bare { display: block; margin: 8px 0 4px; }
+.ap2-field.ap2-field-bare > .ap2-field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:is(#ap2-settings, .ap2-dialog) :is(input, select, textarea):where(:not([type=checkbox], [type=file], [type=range])) {
+    width: 100%; max-width: 100%; min-width: 0; height: auto; min-height: var(--ap2-h); margin: 0; padding: 8px 12px;
+    border: 1px solid var(--ap2-line); border-radius: var(--ap2-r); background-color: var(--ap2-1); color: var(--ap2-fg);
+    font: inherit; line-height: 1.5; box-shadow: none; outline: none; transition: border-color .12s, background-color .12s;
+}
+:is(#ap2-settings, .ap2-dialog) :is(input, select, textarea):where(:not([type=checkbox], [type=file], [type=range])):focus { border-color: color-mix(in srgb, var(--ap2-fg) 50%, transparent); background-color: transparent; }
+:is(#ap2-settings, .ap2-dialog) :is(input, textarea)::placeholder { color: var(--ap2-muted); opacity: .65; }
+:is(#ap2-settings, .ap2-dialog) select {
+    appearance: none; padding-inline-end: 30px; cursor: pointer; background-repeat: no-repeat;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px, 5px 5px;
+}
+:is(#ap2-settings, .ap2-dialog) select option { color: var(--ap2-fg); background: var(--ap2-surface); }
+/* Prompt boxes show everything typed in them: they start at `rows` lines and grow. */
+:is(#ap2-settings, .ap2-dialog) textarea { display: block; field-sizing: content; min-height: calc(var(--ap2-rows, 3) * 1.5em + 18px); max-height: min(62dvh, 640px); resize: vertical; overflow-y: auto; }
+:is(#ap2-settings, .ap2-dialog) :is(input, select, textarea):disabled { opacity: .45; cursor: default; }
+/* On/off switch. The real checkbox stays for the keyboard but is never painted,
+   so a theme's checkbox rules have nothing to restyle. */
+.ap2-field.ap2-check { grid-template-columns: minmax(0,1fr) auto; cursor: pointer; }
+:is(#ap2-settings, .ap2-dialog) input.ap2-switch-input { position: absolute !important; inset: auto 0 0 auto !important; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0 !important; appearance: none !important; pointer-events: none; }
+.ap2-switch { position: relative; flex: none; width: 42px; height: 24px; border-radius: 999px; background: var(--ap2-3); transition: background .15s; }
+.ap2-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--ap2-fg) 78%, var(--ap2-surface)); box-shadow: 0 1px 2px #00000040; transition: transform .15s, background .15s; }
+.ap2-switch-input:checked + .ap2-switch { background: var(--ap2-fg); }
+.ap2-switch-input:checked + .ap2-switch::after { transform: translateX(18px); background: var(--ap2-on); }
+.ap2-switch-input:focus-visible + .ap2-switch { outline: 2px solid color-mix(in srgb, var(--ap2-fg) 55%, transparent); outline-offset: 2px; }
+.ap2-switch-input:disabled + .ap2-switch { opacity: .4; }
+.ap2-slider-controls { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ap2-slider-controls > input[type=range] { flex: 1 1 auto; min-width: 0; margin: 0; }
+:is(#ap2-settings, .ap2-dialog) .ap2-slider-controls > input[type=number] { flex: none; width: 82px; text-align: center; }
+.ap2-segmented.ap2-size-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 4px; }
+:where(#ap2-settings, .ap2-dialog) .ap2-size-presets .ap2-segment { flex-direction: column; gap: 0; min-width: 0; padding: 5px 2px; line-height: 1.25; }
+.ap2-size-presets .ap2-segment > small { font-size: .8em; font-weight: 400; opacity: .75; }
+.ap2-savebar { min-height: 1.5em; padding: 6px 4px; }
+.ap2-savebar[data-state=saved] > span::before { content: '✓ '; }
+.ap2-savebar[data-state=error] > span { color: var(--ap2-danger); }
+.ap2-preset-row { display: flex; align-items: center; gap: 6px; padding: 6px 0; }
+.ap2-preset-detail { margin: 8px 0 10px; border: 1px solid var(--ap2-line); border-radius: var(--ap2-r); background: var(--ap2-1); }
+.ap2-preset-detail > summary { cursor: pointer; padding: 9px 12px; font-size: .9em; font-weight: 600; list-style-position: inside; }
+.ap2-preset-lines { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; margin: 0; padding: 2px 12px 11px; font-size: .86em; }
+.ap2-preset-lines dt { color: var(--ap2-muted); white-space: nowrap; }
+.ap2-preset-lines dd { margin: 0; min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 480px) { .ap2-preset-lines { grid-template-columns: minmax(0, 1fr); gap: 1px 0; } .ap2-preset-lines dd { margin-bottom: 6px; } }
+.ap2-preset-row > span { min-width: 0; flex: 1; overflow-wrap: anywhere; font-size: .9em; }
+.ap2-stack { display: flex; flex-direction: column; margin: 8px 0 12px; }
+.ap2-card { min-width: 0; margin-bottom: 8px; padding: 12px 14px; border-radius: 14px; background: var(--ap2-1); }
+.ap2-card > strong, .ap2-card > small { display: block; margin-bottom: 6px; }
+.ap2-card > img { display: block; border-radius: 8px; margin-bottom: 6px; }
+.ap2-character { margin-bottom: 8px; padding: 0 16px; border-radius: 14px; background: var(--ap2-1); }
+.ap2-character > summary { min-height: 48px; font-size: .95em; font-weight: 600; }
+.ap2-character[open] { padding-bottom: 12px; }
+.ap2-character > .ap2-character { margin-top: 6px; padding: 0 12px; }
+.ap2-character > .ap2-character > summary { font-weight: 500; color: var(--ap2-muted); }
+.ap2-card-actions { justify-content: flex-end; }
+.ap2-empty { margin: 18px 0; padding: 22px 14px; border-radius: 14px; background: var(--ap2-1); color: var(--ap2-muted); font-size: .9em; line-height: 1.6; text-align: center; }
+.ap2-chip { flex: none; padding: 2px 9px; border-radius: 999px; background: var(--ap2-2); color: var(--ap2-muted); font-size: .76em; line-height: 1.6; white-space: nowrap; }
+.ap2-chip[data-state=running] { background: var(--ap2-fg); color: var(--ap2-on); }
+.ap2-chip[data-state=failed] { color: var(--ap2-danger); }
+.ap2-job { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 10px 0; border-top: 1px solid var(--ap2-line); font-size: .9em; }
+.ap2-job > strong { flex: 1; min-width: 0; font-weight: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap2-job > p { flex: 1 1 100%; margin: 0; overflow-wrap: anywhere; }
+
+/* Start page: what is ready, and where each setting lives. */
+.ap2-ready { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; background: var(--ap2-1); font-size: .9em; }
+.ap2-ready::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ap2-ok); }
+.ap2-ready[data-state=warning]::before { background: var(--ap2-warn); }
+.ap2-setup-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--ap2-line); }
+.ap2-setup-mark { flex: none; width: 20px; text-align: center; font-size: 1.1em; color: var(--ap2-warn); }
+.ap2-setup-row[data-state=ok] .ap2-setup-mark { color: var(--ap2-ok); }
+.ap2-setup-row[data-state=wait] .ap2-setup-mark { color: var(--ap2-muted); }
+.ap2-setup-text { flex: 1 1 auto; min-width: 0; }
+.ap2-setup-text > strong { display: block; font-size: .94em; font-weight: 600; }
+.ap2-setup-text > p { margin: 1px 0 0; overflow-wrap: anywhere; }
+.ap2-summary { display: flex; flex-direction: column; }
+.ap2-summary-row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 2px; border-top: 1px solid var(--ap2-line); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ap2-summary-row:first-child { border-top: 0; }
+.ap2-summary-row:hover .ap2-summary-title { text-decoration: underline; }
+.ap2-summary-title { flex: none; width: 5.5em; font-size: .92em; font-weight: 600; }
+.ap2-summary-value { flex: 1 1 auto; min-width: 0; color: var(--ap2-muted); font-size: .88em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap2-summary-row > i { flex: none; font-size: .75em; opacity: .5; }
+.ap2-look-tags { margin: 8px 0 0; overflow-wrap: anywhere; }
+.ap2-order { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; font-size: .86em; }
+.ap2-order > li { padding: 4px 11px; border-radius: 999px; background: var(--ap2-2); }
+.ap2-order > li.ap2-order-arrow { padding: 0; background: none; color: var(--ap2-muted); }
+
+/* Reference pictures. */
+.ap2-reference { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 4px 14px; align-items: start; margin-bottom: 10px; padding: 12px; border-radius: 14px; background: var(--ap2-1); }
+.ap2-reference-thumb { border-radius: 10px; overflow: hidden; background: var(--ap2-2); aspect-ratio: 1; transition: opacity .15s; }
+.ap2-reference-thumb > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ap2-reference[data-enabled=false] .ap2-reference-thumb { opacity: .5; }
+.ap2-reference-main { min-width: 0; }
+.ap2-reference-head { display: flex; align-items: center; gap: 10px; min-height: var(--ap2-h); }
+.ap2-reference-head > strong { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .92em; }
+.ap2-reference-head > .ap2-field { flex: none; display: flex; align-items: center; gap: 8px; margin: 0; }
+.ap2-reference-head > .ap2-button { background: none; }
+.ap2-reference .ap2-note { margin: 6px 0 0; }
+
+/* Gallery. */
+.ap2-gallery-toolbar { display: grid; grid-template-columns: minmax(0,1fr) minmax(96px,auto) auto auto; gap: 6px; align-items: center; font-size: .9em; }
+.ap2-gallery-toolbar > .ap2-button[aria-pressed=true] { background: var(--ap2-fg); color: var(--ap2-on); }
+/* While choosing: a bar with the count and what to do with the chosen pictures. */
+.ap2-gallery-tray { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 0; padding: 8px 10px; border-radius: var(--ap2-r); background: var(--ap2-surface); box-shadow: 0 0 0 1px var(--ap2-line), 0 4px 14px #0000002a; }
+.ap2-gallery-tray-count { flex: 1 1 auto; font-size: .88em; font-weight: 600; }
+.ap2-gallery-tray .ap2-actions { margin: 0; }
+.ap2-gallery-check { position: absolute; top: 6px; right: 6px; display: none; width: 22px; height: 22px; border-radius: 50%; background: #0000004d; box-shadow: inset 0 0 0 2px #fff; }
+.ap2-gallery.is-selecting .ap2-gallery-check { display: block; }
+.ap2-gallery-item[aria-pressed=true] .ap2-gallery-check { background: var(--ap2-fg); box-shadow: inset 0 0 0 2px var(--ap2-fg), 0 0 0 2px #fff; }
+.ap2-gallery-item[aria-pressed=true] .ap2-gallery-check::after { content: ''; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px; border: solid var(--ap2-on); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.ap2-gallery-item[aria-pressed=true] img { opacity: .72; }
+@media (max-width: 480px) { .ap2-gallery-toolbar { grid-template-columns: minmax(0,1fr) auto auto; } .ap2-gallery-toolbar > input { grid-column: 1 / -1; } }
+.ap2-gallery-toolbar + .ap2-muted { margin: 8px 0; }
+.ap2-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100px,100%),1fr)); gap: 6px; }
+.ap2-gallery .ap2-empty { grid-column: 1 / -1; }
+.ap2-gallery-item { all: unset; box-sizing: border-box; display: block; position: relative; width: 100%; min-width: 0; border-radius: 8px; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ap2-gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--ap2-1); transition: transform .2s; }
+.ap2-gallery-item:hover img { transform: scale(1.03); }
+.ap2-gallery-title { position: absolute; inset: auto 0 0; padding: 14px 7px 5px; background: linear-gradient(#0000, #000000b0); color: #fff; font-size: .7em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap2-gallery-failed { display: grid; place-items: center; aspect-ratio: 3 / 4; background: var(--ap2-1); color: var(--ap2-muted); font-size: .8em; }
+.ap2-gallery-pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; }
+
+/* Menus: a list. On phones it rises from the bottom edge. */
+.ap2-action-menu { display: inline-flex; flex: none; }
+.ap2-action-panel { position: fixed; inset: auto; margin: 0; padding: 5px; width: max-content; min-width: 180px; max-width: min(320px, calc(100vw - 24px)); max-height: 60dvh; overflow: auto; border: 1px solid var(--ap2-line); border-radius: 14px; background: var(--ap2-surface); box-shadow: 0 10px 34px #0000004d; font: inherit; }
+.ap2-action-panel:popover-open { display: flex; flex-direction: column; gap: 1px; }
+.ap2-action-panel .ap2-button { width: 100%; justify-content: flex-start; gap: 12px; padding: 0 12px; background: none; font-weight: normal; }
+.ap2-action-panel .ap2-button:hover { background: var(--ap2-1); }
+.ap2-action-panel .ap2-button > i { width: 18px; text-align: center; }
+
+/* Dialogs. Only the body scrolls. */
+.ap2-dialog { width: min(760px, 94vw); max-width: 94vw; max-height: 90dvh; padding: 0; border: 1px solid var(--ap2-line); border-radius: 16px; background: var(--ap2-surface); box-shadow: 0 20px 60px #00000066; font-family: var(--mainFontFamily, inherit); }
+.ap2-dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+.ap2-dialog::backdrop { background: #0000008c; }
+.ap2-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 8px 8px 8px 18px; flex-shrink: 0; }
+.ap2-header-title { min-width: 0; }
+.ap2-header h2 { margin: 0; font-size: 1.05em; font-weight: 600; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap2-header p { margin: 1px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap2-header-actions { margin: 0; flex-wrap: nowrap; }
+.ap2-body { padding: 4px 18px 16px; min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+/* Grid and flex children default to min-width:auto and would stretch the dialog to their content. */
+.ap2-body :is(.ap2-edit-columns, .ap2-edit-layout, .ap2-cast-layout, .ap2-cast-editor) > *, .ap2-edit-block, .ap2-editor-content { min-width: 0; }
+:is(#ap2-settings, .ap2-dialog) textarea { width: 100%; max-width: 100%; overflow-wrap: anywhere; }
+.ap2-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 18px 14px; flex-shrink: 0; }
+.ap2-footer:empty { display: none; }
+.ap2-footer-wrap { flex-wrap: wrap; }
+.ap2-excerpt { margin: 8px 0; padding: 10px 14px; max-height: 120px; overflow: auto; border-radius: var(--ap2-r); background: var(--ap2-1); white-space: pre-wrap; font-size: .88em; line-height: 1.6; }
+.ap2-code { margin: 8px 0; padding: 10px 14px; border-radius: var(--ap2-r); background: var(--ap2-1); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8em; line-height: 1.5; }
+.ap2-help-steps { padding-inline-start: 22px; font-size: .92em; line-height: 1.8; overflow-wrap: anywhere; }
+.ap2-compare { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.ap2-compare-image { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+/* Image viewer: always dark, the picture fills the space. */
+.ap2-dialog.ap2-viewer { --ap2-fg: #f4f4f5; --ap2-surface: #1b1b1e; --ap2-on: #141416; width: min(1100px, 96vw); max-width: 96vw; height: 94dvh; max-height: 94dvh; border: 0; background: #0b0b0c; color: var(--ap2-fg); }
+.ap2-viewer .ap2-body { display: flex; flex: 1 1 auto; padding: 0; overflow: hidden; }
+/* The stage takes every gesture itself: pinch, pan, swipe and double tap. */
+.ap2-viewer-stage { position: relative; display: grid; place-items: center; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; touch-action: none; overscroll-behavior: contain; user-select: none; -webkit-user-select: none; cursor: grab; }
+.ap2-viewer-stage.is-zoomed { cursor: move; }
+.ap2-full { display: block; max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; object-fit: contain; transform-origin: 50% 50%; transition: transform .24s cubic-bezier(.2, .8, .2, 1); -webkit-user-drag: none; }
+/* Under the fingers the picture follows exactly, on its own layer; once let go it is
+   drawn again at the new size, so a zoomed picture stays sharp. */
+.ap2-full.is-gesture { transition: none; will-change: transform; }
+/* A thin row under the picture: moving between pictures on the left, zoom on the right. */
+.ap2-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; padding: 2px 10px 0; flex-shrink: 0; color: var(--ap2-muted); }
+.ap2-viewer-group { display: flex; align-items: center; gap: 2px; }
+.ap2-viewer-group:last-child { margin-inline-start: auto; }
+.ap2-dialog.ap2-viewer .ap2-viewer-bar .ap2-button { --ap2-h: 32px; width: 32px; min-height: 32px; padding: 0; background: none; color: inherit; font-size: .8em; }
+.ap2-dialog.ap2-viewer .ap2-viewer-bar .ap2-button:hover { background: var(--ap2-1); color: var(--ap2-fg); }
+.ap2-viewer-count { min-width: 44px; text-align: center; font-size: .78em; font-variant-numeric: tabular-nums; }
+.ap2-viewer-zoom { all: unset; box-sizing: border-box; min-width: 48px; padding: 4px 6px; border-radius: 8px; text-align: center; font-size: .76em; font-variant-numeric: tabular-nums; cursor: pointer; }
+.ap2-viewer-zoom:hover { background: var(--ap2-1); color: var(--ap2-fg); }
+.ap2-viewer-zoom:focus-visible { outline: 2px solid color-mix(in srgb, var(--ap2-fg) 50%, transparent); }
+.ap2-viewer-footer { justify-content: center; gap: 4px; padding: 6px 10px calc(8px + env(safe-area-inset-bottom)); }
+.ap2-dialog.ap2-viewer :is(.ap2-viewer-footer > .ap2-button, .ap2-viewer-footer > .ap2-action-menu > .ap2-button) { flex: 1 1 0; max-width: 120px; flex-direction: column; gap: 5px; min-height: 54px; padding: 0 4px; background: none; font-size: .74em; font-weight: normal; }
+.ap2-dialog.ap2-viewer :is(.ap2-viewer-footer > .ap2-button, .ap2-viewer-footer > .ap2-action-menu > .ap2-button):hover { background: var(--ap2-1); }
+:is(.ap2-viewer-footer > .ap2-button, .ap2-viewer-footer > .ap2-action-menu > .ap2-button) > i { font-size: 1.45em; opacity: .95; }
+.ap2-viewer .ap2-action-panel { --ap2-fg: #f4f4f5; --ap2-surface: #1f1f23; --ap2-on: #141416; }
+.ap2-viewer-footer .ap2-action-menu { flex: 1 1 0; max-width: 120px; }
+.ap2-dialog.ap2-viewer .ap2-viewer-footer > .ap2-action-menu > .ap2-button { width: 100%; max-width: none; }
+
+/* Illustrations inside chat messages. */
+.ap2-figure { margin: 14px auto; padding: 0; border: 0; width: 100%; background: none; }
+/* Webtoon cuts: square corners and a narrow white gap, so several read as one strip. */
+.ap2-figure.ap2-cut { margin: 12px auto; }
+.ap2-figure.ap2-cut + .ap2-figure.ap2-cut { margin-top: -6px; }
+.ap2-figure.ap2-cut .ap2-image-wrap { border-radius: 0; }
+.ap2-figure img { display: block; width: 100%; height: auto; object-fit: contain; }
+.ap2-image-wrap { position: relative; border-radius: 12px; overflow: hidden; }
+.ap2-image-open { all: unset; box-sizing: border-box; display: block; width: 100%; min-width: 0; line-height: 0; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.ap2-image-actions { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; opacity: 0; transition: opacity .15s; }
+.ap2-figure:hover .ap2-image-actions, .ap2-figure:focus-within .ap2-image-actions { opacity: 1; }
+.ap2-figure .ap2-image-actions .ap2-button { width: 34px; min-height: 34px; padding: 0; border-radius: 50%; background: #000000a6; color: #fff; backdrop-filter: blur(8px); }
+.ap2-figure .ap2-image-actions .ap2-button:hover { background: #000000d9; }
+/* SillyTavern tints every <i> in a reply with the italic colour; icons keep their button's colour. */
+.ap2-figure .ap2-button > i { color: inherit; font-style: normal; }
+.ap2-figure .ap2-image-actions .ap2-button > i { opacity: 1; }
+/* Touch screens have no hover: keep the two buttons visible, small and translucent. */
+@media (hover: none) { .ap2-image-actions { opacity: 1; } .ap2-figure .ap2-image-actions .ap2-button { width: 34px; min-height: 34px; background: #00000080; } }
+/* By default they wait for a first tap on touch screens. */
+@media (hover: none) { .ap2-figure[data-touch=tap] .ap2-image-actions { opacity: 0; pointer-events: none; transition: opacity .15s; } }
+.ap2-figure[data-touch=tap].ap2-show-tools .ap2-image-actions { opacity: 1; pointer-events: auto; }
+.ap2-image-navigation { display: flex; justify-content: flex-end; align-items: center; gap: 0; margin-top: 3px; color: var(--ap2-muted); }
+/* Version arrows: a bare thin line, no box. Themes that outline buttons are kept off. */
+.ap2-figure .ap2-image-navigation button.ap2-button { width: 22px; min-height: 24px; padding: 0; border: 0 !important; border-radius: 4px; background: transparent !important; box-shadow: none !important; color: inherit; opacity: .7; transition: opacity .12s, color .12s; }
+.ap2-figure .ap2-image-navigation button.ap2-button:active { opacity: 1; color: var(--ap2-fg); }
+@media (hover: hover) { .ap2-figure .ap2-image-navigation button.ap2-button:hover { opacity: 1; color: var(--ap2-fg); } }
+.ap2-chevron { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ap2-version-count { min-width: 2em; text-align: center; font-size: .72em; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+
+/* Character placement board. */
+.ap2-placement { margin: 10px 0; }
+.ap2-placement h4 { margin: 0 0 6px; font-size: .95em; }
+.ap2-position-choices { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.ap2-position-board { position: relative; touch-action: none; user-select: none; width: 100%; margin: 12px auto 14px; border-radius: var(--ap2-r); overflow: hidden; background-color: var(--ap2-1); background-image: linear-gradient(to right, var(--ap2-line) 1px, transparent 1px), linear-gradient(to bottom, var(--ap2-line) 1px, transparent 1px); background-size: 33.333% 33.333%; }
+.ap2-position-board.ap2-grid5 { background-size: 20% 20%; }
+.ap2-position-person { all: unset; box-sizing: border-box; position: absolute; transform: translate(-50%,-50%); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ap2-surface); color: var(--ap2-fg); box-shadow: 0 0 0 1.5px var(--ap2-3), 0 2px 8px #00000059; font-size: .8em; font-weight: 600; cursor: grab; touch-action: none; }
+.ap2-position-person.selected { background: var(--ap2-fg); color: var(--ap2-on); z-index: 1; }
+.ap2-position-person:active { cursor: grabbing; }
+.ap2-position-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: .5; pointer-events: none; }
+.ap2-placement output { display: block; text-align: center; }
+
+/* Scene editor and the picture edit window. */
+.ap2-editor { width: min(1000px, 96vw); }
+.ap2-quick-edit { width: min(1040px, 96vw); }
+.ap2-dialog.ap2-manual { width: min(600px, 94vw); }
+.ap2-manual .ap2-excerpt { max-height: 92px; margin: 0 0 12px; color: var(--ap2-muted); }
+.ap2-manual-modes { display: flex; }
+.ap2-manual .ap2-manual-modes + p { margin: 8px 2px 4px; }
+.ap2-editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ap2-editor-toolbar > .ap2-field { display: flex; gap: 10px; margin: 0; flex: 1 1 160px; }
+.ap2-editor-toolbar > .ap2-field > .ap2-field-label { white-space: nowrap; color: var(--ap2-muted); }
+.ap2-editor-toolbar > .ap2-actions { flex: 0 0 auto; margin: 0; }
+.ap2-anchor { margin: 0 0 12px; }
+.ap2-anchor-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .9em; }
+.ap2-anchor .ap2-excerpt { max-height: 170px; overflow-wrap: anywhere; }
+.ap2-paragraph-picker .ap2-body { display: flex; flex-direction: column; overflow: hidden; }
+.ap2-paragraph-picker .ap2-field { flex: none; }
+.ap2-paragraph-list { overflow: auto; min-height: 80px; max-height: 55dvh; display: grid; gap: 6px; }
+.ap2-paragraph-choice { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 12px 14px; border-radius: var(--ap2-r); background: var(--ap2-1); cursor: pointer; }
+.ap2-paragraph-choice strong { display: block; margin-bottom: 5px; font-size: .8em; font-weight: 600; color: var(--ap2-muted); }
+.ap2-paragraph-choice span { display: block; font-size: .9em; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ap2-paragraph-choice[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--ap2-fg); }
+.ap2-editor-content { min-height: 240px; }
+.ap2-editor-footer { justify-content: space-between; align-items: center; flex-wrap: nowrap; }
+.ap2-editor-footer .ap2-actions { margin: 0; }
+.ap2-editor-footer > .ap2-actions:last-child { margin-inline-start: auto; }
+.ap2-cast-layout { display: grid; grid-template-columns: minmax(210px,.8fr) minmax(0,1.2fr); gap: 22px; align-items: start; }
+.ap2-cast-visual, .ap2-cast-editor { min-width: 0; }
+.ap2-cast-visual .ap2-placement { margin: 0; }
+.ap2-cast-visual .ap2-placement h4 { display: none; }
+.ap2-cast-visual .ap2-placement .ap2-actions { justify-content: center; }
+.ap2-cast-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.ap2-cast-list .ap2-button { max-width: 180px; border-radius: 999px; }
+.ap2-cast-actions { justify-content: flex-end; }
+.ap2-cast-actions > .ap2-button:first-child { margin-inline-end: auto; }
+/* The picture being edited stays in view beside its prompts. */
+.ap2-edit-layout { display: grid; grid-template-columns: minmax(180px, 300px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.ap2-edit-layout > .ap2-edit-main:only-child { grid-column: 1 / -1; }
+.ap2-edit-preview { position: sticky; top: 0; min-width: 0; }
+.ap2-edit-preview > img { display: block; width: 100%; max-height: 62dvh; object-fit: contain; border-radius: 12px; background: var(--ap2-1); }
+.ap2-edit-preview > p { margin: 8px 0 0; text-align: center; }
+.ap2-edit-main { min-width: 0; }
+.ap2-edit-block { min-width: 0; margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: var(--ap2-1); }
+.ap2-edit-block > header { margin-bottom: 4px; }
+.ap2-edit-block > header h3 { font-size: .96em; }
+.ap2-edit-block > .ap2-field:last-child { margin-bottom: 2px; }
+.ap2-edit-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; align-items: start; }
+.ap2-edit-columns > div:empty { display: none; }
+.ap2-edit-columns > div:only-child, .ap2-edit-columns > div:first-child:has(+ div:empty) { grid-column: 1 / -1; }
+.ap2-edit-columns .ap2-guide-topic { padding: 0 14px; border: 0; border-radius: 14px; background: var(--ap2-1); }
+.ap2-quick-assist { margin: 0 0 12px; }
+.ap2-quick-ask { display: flex; align-items: flex-start; gap: 8px; }
+.ap2-quick-ask > .ap2-field { flex: 1 1 auto; margin: 0; }
+.ap2-quick-ask > .ap2-button { flex: none; }
+.ap2-quick-assist > p { margin: 6px 2px 0; }
+.ap2-quick-assist > p:empty { display: none; }
+.ap2-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.ap2-chip-button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; min-height: 32px; padding: 0 13px; border-radius: 999px; background: var(--ap2-2); color: var(--ap2-muted); font-size: .86em; white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: background .12s, color .12s; }
+.ap2-chip-button:hover { color: var(--ap2-fg); background: var(--ap2-3); }
+.ap2-chip-button:is([aria-pressed=true], [aria-checked=true]) { background: var(--ap2-fg); color: var(--ap2-on); font-weight: 600; }
+.ap2-chip-button[data-tag=close-up] { margin-inline-start: 8px; }
+.ap2-quick-shape { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin: 10px 0 2px; font-size: .9em; }
+.ap2-quick-shape > span { color: var(--ap2-muted); }
+.ap2-quick-shape .ap2-segmented { flex: 0 1 340px; }
+.ap2-quick-people .ap2-field > .ap2-field-label { font-weight: 600; color: var(--ap2-fg); }
+/* Comic page panels in the quick editor: one group per panel, a hairline between them. */
+/* A viewpoint warning: one sentence, the fix right under it. */
+.ap2-view-warning { display: grid; justify-items: start; gap: 6px; margin: 6px 0 4px; }
+.ap2-view-warning[hidden] { display: none; }
+.ap2-view-warning > .ap2-note { margin: 0; width: 100%; }
+.ap2-quick-panel { padding: 10px 0 2px; border-top: 1px solid color-mix(in srgb, var(--ap2-fg) 12%, transparent); }
+.ap2-quick-panel:first-child { border-top: 0; padding-top: 4px; }
+.ap2-quick-panel > h4 { margin: 0 0 2px; font-size: .9em; font-weight: 700; color: var(--ap2-fg); }
+.ap2-quick-panel .ap2-field > .ap2-field-label { font-weight: 500; color: var(--ap2-muted); }
+
+/* Guide and image import. */
+.ap2-guide-step { min-height: 80px; padding: 14px 16px; border-radius: 14px; background: var(--ap2-1); }
+.ap2-guide-step h3 { font-size: 1em; margin: 0 0 8px; }
+.ap2-guide-step p, .ap2-guide-topic p { font-size: .9em; line-height: 1.75; margin: 8px 0 12px; }
+.ap2-guide-step p:last-child { margin-bottom: 0; }
+.ap2-guide-topic { border-top: 1px solid var(--ap2-line); }
+.ap2-guide-topic > summary { min-height: 44px; font-size: .9em; }
+.ap2-guide-topic > .ap2-button { margin: 4px 0 10px; }
+.ap2-guide-topics { margin-top: 12px; }
+.ap2-import-drop { padding: 26px 12px 12px; border: 1.5px dashed var(--ap2-3); border-radius: 14px; text-align: center; transition: background .12s; }
+.ap2-import-drop.is-over { background: var(--ap2-1); }
+.ap2-import-head { display: grid; grid-template-columns: minmax(80px,140px) minmax(0,1fr); align-items: center; gap: 16px; }
+.ap2-import-thumb { max-width: 100%; max-height: 170px; object-fit: contain; border-radius: 8px; }
+.ap2-import-head .ap2-field { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.ap2-import-head p { overflow-wrap: anywhere; }
+.ap2-import-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .88em; text-align: start; }
+.ap2-import-table caption { text-align: start; font-weight: 600; margin-bottom: 6px; }
+.ap2-import-table th, .ap2-import-table td { text-align: start; padding: 7px 4px; border-top: 1px solid var(--ap2-line); overflow-wrap: anywhere; }
+.ap2-import-table th { width: 40%; font-weight: normal; color: var(--ap2-muted); }
+.ap2-import-warnings { font-size: .88em; line-height: 1.65; padding-inline-start: 20px; }
+
+/* Frames for chat illustrations. */
+.ap2-figure[data-frame=none] .ap2-image-wrap { border-radius: 0; }
+.ap2-figure[data-frame=line] .ap2-image-wrap { padding: 7px; border: 1px solid color-mix(in srgb, var(--ap2-fg) 55%, transparent); border-radius: 0; }
+.ap2-figure[data-frame=art] .ap2-image-wrap, .ap2-figure[data-frame=image] .ap2-image-wrap { overflow: visible; border-radius: 0; }
+.ap2-ornament { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--ap2-ink, var(--ap2-fg)); }
+.ap2-figure[data-frame=image] .ap2-image-open { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.ap2-figure[data-frame=image] .ap2-image-open > :is(img, .ap2-frame-sample) { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; }
+.ap2-frame-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+:is(.ap2-figure[data-frame=art], .ap2-figure[data-frame=image]) .ap2-image-actions { top: 12%; right: 12%; z-index: 1; }
+.ap2-frame-title { margin: 14px 0 8px; font-size: .9em; }
+.ap2-frame-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin-bottom: 10px; }
+.ap2-frame-choice { all: unset; box-sizing: border-box; display: grid; gap: 6px; justify-items: center; align-content: space-between; min-width: 0; padding: 10px 4px 7px; border-radius: 12px; color: var(--ap2-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .12s; }
+.ap2-frame-choice:hover { background: var(--ap2-1); color: var(--ap2-fg); }
+.ap2-frame-choice[aria-checked=true] { background: var(--ap2-1); color: var(--ap2-fg); box-shadow: inset 0 0 0 2px var(--ap2-fg); }
+.ap2-frame-choice .ap2-figure { display: block; width: 62px; margin: 0; }
+.ap2-frame-choice .ap2-image-wrap { display: block; position: relative; }
+.ap2-frame-choice .ap2-figure:is([data-frame=soft],[data-frame=line]) .ap2-image-wrap { border-radius: 4px; }
+.ap2-frame-choice .ap2-figure[data-frame=line] .ap2-image-wrap { padding: 3px; }
+.ap2-frame-choice .ap2-image-open { display: block; }
+.ap2-frame-sample { display: block; aspect-ratio: 4 / 5; background: radial-gradient(circle at 68% 30%, #f3dfa6 0 8%, #0000 9%), radial-gradient(130% 55% at 15% 112%, #2c4435 0 60%, #0000 61%), radial-gradient(120% 60% at 95% 122%, #3f6049 0 60%, #0000 61%), linear-gradient(#6f97b8, #e6c8a4 78%); }
+.ap2-frame-name { font-size: .72em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mes_button.ap2-mes-button { cursor: pointer; }
+
+/* Narrow panels and phones. */
+@media (pointer: coarse) {
+    #ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel { --ap2-h: 40px; }
+    .ap2-group > summary, .ap2-character > summary, .ap2-guide-topic > summary { min-height: 50px; }
+    .ap2-chip-button { min-height: 38px; }
+    /* A wider touch target; the arrow itself stays small. */
+    .ap2-figure .ap2-image-navigation button.ap2-button { width: 26px; min-height: 32px; }
+}
+@media (max-width: 650px) {
+    /* Dialogs fill the screen; small prompts and menus rise from the bottom. */
+    .ap2-dialog, .ap2-dialog.ap2-viewer, .ap2-dialog.ap2-studio, .ap2-dialog.ap2-manual, .ap2-editor, .ap2-quick-edit { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+    .ap2-dialog.ap2-compact { top: auto; bottom: 0; width: 100vw; max-width: 100vw; height: auto; max-height: 85dvh; margin: 0; border-radius: 20px 20px 0 0; }
+    .ap2-header { padding-inline-start: 16px; }
+    .ap2-body { flex: 1 1 auto; padding-inline: 16px; }
+    .ap2-footer { padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
+    .ap2-footer > .ap2-button, .ap2-editor-footer .ap2-actions:last-child > .ap2-button { flex: 1 1 auto; }
+    .ap2-dialog.ap2-compact .ap2-footer > .ap2-button { flex: 1 1 0; }
+    .ap2-action-panel { inset: auto 0 0 0 !important; width: 100vw; max-width: 100vw; max-height: 70dvh; padding: 10px 10px calc(12px + env(safe-area-inset-bottom)); border: 0; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px #00000066; }
+    .ap2-action-panel::backdrop { background: #00000073; }
+    .ap2-action-panel::before { content: ''; flex: none; align-self: center; width: 36px; height: 4px; margin-bottom: 8px; border-radius: 2px; background: var(--ap2-3); }
+    .ap2-action-panel .ap2-button { min-height: 50px; font-size: .95em; }
+    .ap2-compare { grid-template-columns: minmax(0, 1fr); }
+    .ap2-cast-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .ap2-cast-editor { display: contents; }
+    .ap2-cast-list { grid-row: 1; }
+    .ap2-cast-visual { grid-row: 2; }
+    .ap2-cast-fields { grid-row: 3; }
+    .ap2-cast-visual .ap2-position-board { height: 220px; width: auto; max-width: calc(100% - 32px) !important; }
+    .ap2-editor-footer .ap2-actions { flex-wrap: nowrap; }
+    .ap2-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+    .ap2-chips::-webkit-scrollbar { display: none; }
+    .ap2-chip-button { flex: none; }
+    .ap2-chips[role=radiogroup] { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; }
+    .ap2-quick-shape .ap2-segmented { flex: 1 1 100%; }
+    .ap2-frame-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ap2-edit-layout, .ap2-edit-columns { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .ap2-edit-columns { gap: 0; }
+    .ap2-quick-ask { flex-direction: column; align-items: stretch; }
+    .ap2-edit-preview { position: static; display: flex; align-items: center; gap: 12px; }
+    .ap2-edit-preview > img { width: 84px; max-height: 126px; }
+    .ap2-edit-preview > p { margin: 0; text-align: start; }
+    .ap2-reference { grid-template-columns: 76px minmax(0,1fr); }
+    .ap2-reference .ap2-slider { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+    .ap2-field { grid-template-columns: minmax(0,1fr) minmax(130px,52%); }
+}
+/* A narrow window puts the menu in a row above the page. */
+@media (max-width: 780px) {
+    .ap2-studio > .ap2-body { flex-direction: column; }
+    .ap2-studio .ap2-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.4em, 22%), 1fr)); gap: 4px; width: auto; padding: 0 12px 8px; overflow: visible; }
+    .ap2-studio .ap2-nav .ap2-nav-item { --ap2-h: 36px; width: auto; justify-content: center; gap: 6px; padding: 0 4px; background: var(--ap2-1); font-size: .84em; }
+    .ap2-studio .ap2-nav .ap2-nav-item[aria-selected=true] { background: var(--ap2-fg); color: var(--ap2-on); }
+    .ap2-studio .ap2-nav .ap2-nav-item > i { display: none; }
+    .ap2-pages { padding: 4px 16px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(#ap2-settings, .ap2-dialog, .ap2-figure, .ap2-action-panel) * { transition: none !important; }
+}
+
+/* Romance staging in the picture editor. */
+.ap2-quick-romance .ap2-chips { margin: 8px 0 4px; }
+.ap2-quick-pose { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px; }
+.ap2-quick-pose .ap2-button { --ap2-h: 32px; font-size: .84em; }
+
+/* A picture on its way: its place at the size it will have, while it is drawn or waits. */
+.ap2-pending-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; border-radius: 12px; color: var(--ap2-muted); font-size: .86em; text-align: center; line-height: 1.5;
+    background: linear-gradient(110deg, var(--ap2-1) 30%, var(--ap2-2) 50%, var(--ap2-1) 70%); background-size: 220% 100%; animation: ap2-shimmer 1.6s ease-in-out infinite; }
+.ap2-pending-box > i { font-size: 1.5em; opacity: .7; }
+.ap2-pending-box .ap2-button { --ap2-h: 32px; font-size: .9em; }
+@keyframes ap2-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.ap2-figure.ap2-busy .ap2-image-open img { opacity: .55; transition: opacity .3s; }
+.ap2-busy-badge { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 3px 10px; border-radius: 999px; background: #000000a6; color: #fff; font-size: .76em; line-height: 1.6; pointer-events: none; }
+
+/* A photo sent in the reply: phone sized, beside the text like a messenger attachment. */
+.ap2-figure.ap2-photo { margin: 10px 0; }
+.ap2-figure.ap2-photo .ap2-image-wrap { border-radius: 16px; box-shadow: 0 2px 10px #0000002e; }
+.ap2-photo-box { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; border-radius: 16px; background: var(--ap2-1); box-shadow: inset 0 0 0 1px var(--ap2-line); }
+.ap2-photo-box > i { font-size: 1.3em; color: var(--ap2-muted); }
+.ap2-photo-alt { margin: 0; font-size: .9em; line-height: 1.55; }
+.ap2-photo-box .ap2-button { --ap2-h: 34px; font-size: .88em; }
+.ap2-figure.ap2-photo.ap2-pending .ap2-pending-box { border-radius: 16px; }
+
+/* A line of dialogue over the bottom of a picture, like a game CG subtitle. */
+.ap2-figure .ap2-image-open { position: relative; }
+.ap2-caption { position: absolute; inset: auto 0 0; padding: 28px 16px 12px; background: linear-gradient(#0000, #000000b3 70%); color: #fff; font-size: .9em; line-height: 1.5; text-align: center; text-shadow: 0 1px 4px #000000cc; white-space: normal;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; pointer-events: none; }
+.ap2-caption::before { content: '“'; } .ap2-caption::after { content: '”'; }
+
+/* Gallery: a heart on each picture, and an album per person. */
+.ap2-gallery-cell { position: relative; min-width: 0; }
+.ap2-gallery-heart { all: unset; box-sizing: border-box; position: absolute; top: 5px; left: 5px; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #00000059; color: #ffffffc0; font-size: .8em; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.ap2-gallery-cell:hover .ap2-gallery-heart, .ap2-gallery-heart:focus-visible, .ap2-gallery-heart[aria-pressed=true] { opacity: 1; }
+.ap2-gallery-heart[aria-pressed=true] { color: #ff6b9a; background: #00000073; }
+.ap2-gallery-heart:focus-visible { outline: 2px solid #fff; }
+@media (hover: none) { .ap2-gallery-heart { opacity: 1; } }
+.ap2-gallery-people .ap2-chips { margin: 8px 0 0; }
+@media (prefers-reduced-motion: reduce) { .ap2-pending-box { animation: none; } }
+.ap2-figure.ap2-failed .ap2-photo-box { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ap2-danger) 45%, transparent); }
+.ap2-figure.ap2-failed .ap2-actions { margin: 0; }
+
+/* Retouching a picture: the picture with the painted mask over it. */
+.ap2-retouch .ap2-body { display: flex; flex-direction: column; gap: 10px; }
+.ap2-retouch-stage { position: relative; flex: none; margin: 0 auto; max-width: 100%; min-height: 120px; border-radius: 10px; overflow: hidden; background: var(--ap2-1); user-select: none; -webkit-user-select: none; }
+.ap2-retouch-stage > img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.ap2-retouch-mask { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; touch-action: none; cursor: crosshair; }
+.ap2-retouch-cursor { position: absolute; z-index: 1; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px #0009; transform: translate(-50%, -50%); pointer-events: none; }
+.ap2-retouch-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ap2-retouch-tools .ap2-button { --ap2-h: 34px; font-size: .86em; }
+/* A picture that just arrived: the waiting look stays until its file is in, then it fades in. */
+.ap2-figure .ap2-image-open img { transition: opacity .35s ease; }
+.ap2-figure.ap2-loading .ap2-image-wrap { background: linear-gradient(110deg, var(--ap2-1) 30%, var(--ap2-2) 50%, var(--ap2-1) 70%); background-size: 220% 100%; animation: ap2-shimmer 1.6s ease-in-out infinite; }
+.ap2-figure.ap2-loading .ap2-image-open img { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .ap2-figure.ap2-loading .ap2-image-wrap { animation: none; } }
+.ap2-bubble-list { display: grid; gap: 12px; }
+.ap2-bubble-row { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 12px; align-items: start; }
+.ap2-bubble-peek { width: 96px; max-height: 120px; object-fit: contain; border: 1px solid var(--ap2-line); border-radius: var(--ap2-r); background: var(--ap2-1); }
+.ap2-bubble-spare { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--ap2-line); }
+.ap2-bubble-spare p { margin: 2px 0; }
+.ap2-bubble-effect { display: grid; gap: 8px; min-width: 0; }
+.ap2-mark-board { position: relative; margin-top: 10px; line-height: 0; }
+.ap2-mark-view { width: 100%; height: auto; border: 1px solid var(--ap2-line); border-radius: var(--ap2-r); }
+.ap2-mark-board.is-armed .ap2-mark-view { touch-action: none; cursor: crosshair; outline: 2px solid var(--ap2-fg); outline-offset: 1px; }
+.ap2-mark-band { position: absolute; border: 2px dashed #e5484d; background: rgba(229,72,77,.18); pointer-events: none; }
